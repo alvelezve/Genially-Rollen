@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Wohnungssuche Rollengenerator</title>
+
+<style>
+
+body{
+    margin:0;
+    font-family:Arial, Helvetica, sans-serif;
+    background:linear-gradient(135deg,#4facfe,#00f2fe);
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+}
+
+.container{
+    background:white;
+    max-width:700px;
+    width:100%;
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0 10px 30px rgba(0,0,0,.25);
+    text-align:center;
+}
+
+h1{
+    color:#2c3e50;
+    margin-bottom:10px;
+}
+
+p{
+    color:#666;
+}
+
+button{
+    background:#3498db;
+    color:white;
+    border:none;
+    padding:15px 30px;
+    font-size:18px;
+    border-radius:12px;
+    cursor:pointer;
+    transition:0.3s;
+    margin-top:10px;
+}
+
+button:hover{
+    transform:scale(1.05);
+}
+
+#karte{
+    margin-top:25px;
+    background:#f8f9fa;
+    border-radius:15px;
+    padding:25px;
+    text-align:left;
+    border-left:8px solid #3498db;
+    min-height:220px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.card-content{
+    width:100%;
+    animation:fadeIn .4s;
+}
+
+@keyframes fadeIn{
+    from{
+        opacity:0;
+        transform:translateY(10px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+h2{
+    margin-top:0;
+}
+
+ul{
+    line-height:1.8;
+}
+
+.footer{
+    margin-top:15px;
+    font-size:14px;
+    color:#888;
+    text-align:center;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🏠 Wohnungssuche</h1>
+<p>Klicke auf den Button und erhalte eine zufällige Rolle.</p>
+
+<button onclick="neueRolle()">
+🎲 Rolle generieren
+</button>
+
+<div id="karte">
+<div>Drücke auf den Button.</div>
+</div>
+
+</div>
+
+<script>
+
+const rollen = [
+
+{
+titel:"🔍 Wohnungssuchende A",
+inhalt:[
+"Budget: 700 €",
+"Mindestens 2 Zimmer",
+"Du möchtest einen Balkon.",
+"Frage nach dem Preis und der Lage."
+]
+},
+
+{
+titel:"🔍 Wohnungssuchende B",
+inhalt:[
+"Budget: 500 €",
+"1 Zimmer ist genug.",
+"Du möchtest im Zentrum wohnen.",
+"Frage nach der Größe."
+]
+},
+
+{
+titel:"🔍 Wohnungssuchende C",
+inhalt:[
+"Budget: 900 €",
+"Mindestens 3 Zimmer.",
+"Du hast einen Hund.",
+"Frage nach den Zimmern und dem Balkon."
+]
+},
+
+{
+titel:"🔍 Wohnungssuchende D",
+inhalt:[
+"Budget: 650 €",
+"2 Zimmer.",
+"Du möchtest eine ruhige Wohnung.",
+"Frage nach der Lage."
+]
+},
+
+{
+titel:"🔍 Wohnungssuchende E",
+inhalt:[
+"Budget: 800 €",
+"2 oder 3 Zimmer.",
+"Du möchtest einen Balkon.",
+"Frage nach dem Preis und der Größe."
+]
+},
+
+{
+titel:"🔍 Wohnungssuchende F",
+inhalt:[
+"Budget: 550 €",
+"1 Zimmer.",
+"Du möchtest schnell umziehen.",
+"Frage: Ist die Wohnung frei?"
+]
+},
+
+{
+titel:"🏡 Vermieter 1",
+inhalt:[
+"650 €",
+"55 m²",
+"2 Zimmer",
+"Balkon: Ja",
+"Lage: Zentrum",
+"Frei ab: sofort"
+]
+},
+
+{
+titel:"🏡 Vermieter 2",
+inhalt:[
+"480 €",
+"35 m²",
+"1 Zimmer",
+"Balkon: Nein",
+"Lage: Altstadt",
+"Frei ab: 1. Juli"
+]
+},
+
+{
+titel:"🏡 Vermieter 3",
+inhalt:[
+"850 €",
+"80 m²",
+"3 Zimmer",
+"Balkon: Ja",
+"Lage: Ruhiges Viertel",
+"Frei ab: sofort"
+]
+},
+
+{
+titel:"🏡 Vermieter 4",
+inhalt:[
+"600 €",
+"50 m²",
+"2 Zimmer",
+"Balkon: Nein",
+"Lage: Bahnhof",
+"Frei ab: 15. Juli"
+]
+},
+
+{
+titel:"🏡 Vermieter 5",
+inhalt:[
+"750 €",
+"65 m²",
+"2 Zimmer",
+"Balkon: Ja",
+"Lage: Parkstraße",
+"Frei ab: sofort"
+]
+},
+
+{
+titel:"🏡 Vermieter 6",
+inhalt:[
+"550 €",
+"40 m²",
+"1 Zimmer",
+"Balkon: Nein",
+"Lage: Universität",
+"Frei ab: sofort"
+]
+}
+
+];
+
+function neueRolle(){
+
+const zufall = rollen[Math.floor(Math.random()*rollen.length)];
+
+let html = `
+<div class="card-content">
+<h2>${zufall.titel}</h2>
+<ul>
+`;
+
+zufall.inhalt.forEach(punkt=>{
+html += `<li>${punkt}</li>`;
+});
+
+html += `
+</ul>
+<div class="footer">
+🔄 Klicke erneut für eine neue Rolle
+</div>
+</div>
+`;
+
+document.getElementById("karte").innerHTML = html;
+
+}
+
+</script>
+
+</body>
+</html>
